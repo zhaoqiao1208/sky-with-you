@@ -237,6 +237,8 @@ if LLM_PROVIDER == "deepseek":
 else:
     DEFAULT_BASE_URL = "https://openrouter.ai/api/v1"
     DEFAULT_MODEL = "anthropic/claude-sonnet-4.5"
+# 自定义 OpenAI 兼容地址（如自建 GPT 号池/中转）：设 SKY_LLM_BASE_URL，provider 保持 openrouter（走 OpenAI SDK）
+DEFAULT_BASE_URL = os.environ.get("SKY_LLM_BASE_URL", "").strip().rstrip("/") or DEFAULT_BASE_URL
 
 MODEL         = os.environ.get("SKY_LLM_MODEL", DEFAULT_MODEL)
 SUMMARY_MODEL = MODEL
